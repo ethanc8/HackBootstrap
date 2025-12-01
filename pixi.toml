@@ -1,0 +1,23 @@
+[workspace]
+authors = ["ethanc8 <echaroenpitaks@gmail.com>"]
+channels = ["conda-forge"]
+name = "capstone"
+platforms = ["linux-64"]
+version = "0.1.0"
+
+[feature.apio1.dependencies]
+python = ">=3.13.7,<3.14"
+
+[feature.apio1.pypi-dependencies]
+apio = { git = "https://github.com/fpgawars/apio.git", rev = "develop" }
+
+[feature.apio0.dependencies]
+python = ">=3.13.7,<3.14"
+gtkwave = ">=3.3.121,<4"
+
+[feature.apio0.pypi-dependencies]
+apio = ">=0.9.5,<1"
+
+[environments]
+apio1 = ["apio1"]
+apio0 = ["apio0"]
