@@ -16,6 +16,19 @@ module PC(
 	output [15:0] out
 );	
 	
-	// Put your code here:
+	wire loadReg;
+	assign loadReg = reset | load | inc;
+
+	wire [15:0] outReg;
+	wire [15:0] regInc;
+	wire [15:0] inLoad;
+	wire [15:0] inReg;
+	assign regInc = inc ? outReg + 1 : 0;
+	assign inLoad = load ? in : regInc;
+	assign inReg = reset ? 0 : inLoad;
+
+	Register reg0(.in(inReg), .load(loadReg), .out(outReg), .clk(clk));
+	
+	assign out = outReg;
 
 endmodule

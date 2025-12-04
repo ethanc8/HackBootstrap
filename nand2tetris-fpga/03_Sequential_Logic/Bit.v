@@ -12,6 +12,10 @@ module Bit(
 	output out
 );
 
-	// Put your code here:
+	wire dffout;
+	wire muxin;
+	assign muxin = load ? in : dffout;
+	DFF dff0(.in(muxin), .out(dffout), .clk(clk));
+	assign out = dffout;
 
 endmodule
