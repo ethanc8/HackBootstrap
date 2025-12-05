@@ -3,7 +3,9 @@
 `default_nettype none
 module blinky(
 	input CLK,
-	output [1:0] LED
+	// output [1:0] LED
+	output LED1,
+	output LED2,
 );
 
 	wire [15:0] prescaler;
@@ -13,7 +15,7 @@ module blinky(
 
 	wire [15:0] counter;
 	PC COUNTER(.clk(clk),.load(1'b0),.in(16'b0),.reset(1'b0),.inc(1'b1),.out(counter));
-	Buffer BUF1(.in(counter[15]),.out(LED[1]));
-	Buffer BUF2(.in(counter[14]),.out(LED[0]));
+	Buffer BUF1(.in(counter[15]),.out(LED1));
+	Buffer BUF2(.in(counter[14]),.out(LED2));
 
 endmodule

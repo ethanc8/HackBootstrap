@@ -12,9 +12,14 @@ module BitShift9R(
 	input inMSB,
 	input load,
 	input shift,
-	output [8:0] out
+	output reg [8:0] out
 );
 
-	// Put your code here:
+	always @(posedge clk) begin
+		if (load)
+			out <= in;
+		if (shift)
+			out <= out>>1 | (inMSB<<8);
+	end
 
 endmodule
