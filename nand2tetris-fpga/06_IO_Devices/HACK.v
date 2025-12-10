@@ -34,6 +34,4 @@ module HACK(
 	output RTP_SCK			// RTP serial clock
 );
 
-	// Put your code here:
-
 endmodule
