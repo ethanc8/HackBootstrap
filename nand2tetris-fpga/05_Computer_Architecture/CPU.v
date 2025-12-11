@@ -98,6 +98,6 @@ module CPU(
 	assign shouldJump = shouldJGT | shouldJEQ | shouldJLT;
 
 	// Deal with program counter
-	PC progcounter(.in(aOut), .load(shouldJump), .inc(1), .reset(reset), .out(pc), .clk(clk));
+	PC progcounter(.in(aOut), .load(shouldJump), .inc(1'b1), .reset(reset), .out(pc), .clk(clk));
 
 endmodule
