@@ -30,6 +30,7 @@
 `include "../../03_Sequential_Logic/RAM256.v"
 `include "../../03_Sequential_Logic/RAM512.v"
 `include "../../03_Sequential_Logic/RAM3840.v"
+`include "../../03_Sequential_Logic/RAM2048.v"
 `include "../../03_Sequential_Logic/BitShift9R.v"
 `include "../../03_Sequential_Logic/BitShift8L.v"
 
@@ -38,3 +39,4 @@
 `include "../../05_Computer_Architecture/ROM.v"
 `include "../../05_Computer_Architecture/Clock25_Reset20.v"
 `include "../../05_Computer_Architecture/HACK.v"
+`include "../../05_Computer_Architecture/main.v"

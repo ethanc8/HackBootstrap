@@ -74,7 +74,7 @@ module HACK(
 		.inIOF(outDEBUG4)
 	);
 
-	RAM3840 ram(
+	RAM2048 ram(
 		.clk(clk),
 		.address(addressM),
 		.load(loadRAM),
