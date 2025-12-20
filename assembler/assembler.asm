@@ -1,20 +1,36 @@
 // Editing stage
 
-// R12 stores drawing position
-// R12 := -1
-@R12
-M=-1
+// Each row of pixels is 32 words wide
+// So each row of characters is 512 words wide
+// Stored as multiple of 512
+// line := 0;
+@line
+M=0
 
 // R13 is where it returns after drawing
-// R13 := edit_loop
+// R13 := edit_loop;
 @edit_loop
 D=A
 @R13
 M=D
 
+(linestart)
+// char := -1;
+@char
+M=-1
+
 (edit_loop)
-@R12
+// char := char + 1;
+@char
 M=M+1
+
+// R12 := line + char;
+@line
+D=M
+@char
+D=D+M
+@R12
+M=D
 
 // MARK - begin checks for characters
 
@@ -421,10 +437,42 @@ D;JEQ
 
 // MARK - End checks for characters
 
+// Check if it's a CR (13) or LF (10), or the simulator's Enter (128)
+@KBD
+D=M
+@13
+D=D-A
+@newline
+D;JEQ
+
+@KBD
+D=M
+@10
+D=D-A
+@newline
+D;JEQ
+
+@KBD
+D=M
+@128
+D=D-A
+@newline
+D;JEQ
+
 // Otherwise keep waiting for a valid keycode
-@R12
+@char
 M=M-1
 @edit_loop
+0;JMP
+
+(newline)
+// line := line + 512;
+@512
+D=A
+@line
+M=D+M
+// goto linestart;
+@linestart
 0;JMP
 
 
